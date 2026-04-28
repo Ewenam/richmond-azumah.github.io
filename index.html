@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Richmond Azumah — Computational Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ink: #0d0d0d;
+    --paper: #f5f0e8;
+    --accent: #c94a2a;
+    --accent2: #1a3a5c;
+    --muted: #6b6560;
+    --line: #d4cec5;
+    --card: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(245,240,232,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 1.15rem;
+    color: var(--ink); text-decoration: none;
+    letter-spacing: -0.02em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.82rem; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted);
+    text-decoration: none; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 4rem 6rem 6rem;
+    border-right: 1px solid var(--line);
+  }
+  .hero-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 1.5rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .hero-tag::before {
+    content: ''; display: block;
+    width: 24px; height: 1px; background: var(--accent);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 4.5vw, 4.5rem);
+    font-weight: 900; line-height: 1.05;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 1.5rem;
+  }
+  h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 1rem; line-height: 1.75;
+    color: var(--muted); max-width: 500px;
+    margin-bottom: 2.5rem;
+  }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.85rem 2rem;
+    background: var(--accent); color: white;
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.04em; border: none;
+    text-decoration: none; cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #a83a1e; transform: translateY(-2px); }
+  .btn-outline {
+    padding: 0.85rem 2rem;
+    background: transparent; color: var(--ink);
+    font-weight: 500; font-size: 0.85rem;
+    letter-spacing: 0.04em;
+    border: 1.5px solid var(--ink);
+    text-decoration: none; cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { background: var(--ink); color: var(--paper); }
+
+  .hero-right {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 6rem 5rem 6rem 4rem;
+    background: var(--accent2);
+    position: relative; overflow: hidden;
+  }
+  .hero-right::before {
+    content: 'R';
+    font-family: 'Playfair Display', serif;
+    font-size: 28rem; font-weight: 900;
+    color: rgba(255,255,255,0.04);
+    position: absolute; right: -4rem; top: 50%; transform: translateY(-50%);
+    line-height: 1;
+  }
+  .stat-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 2.5rem; position: relative; z-index: 1;
+  }
+  .stat-item { border-left: 2px solid rgba(255,255,255,0.2); padding-left: 1.2rem; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; font-weight: 700;
+    color: white; line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .stat-num span { font-size: 1.4rem; color: var(--accent); }
+  .stat-label {
+    font-size: 0.75rem; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 0; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1.5rem;
+    margin-bottom: 3.5rem;
+  }
+  .section-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem; color: var(--accent);
+    letter-spacing: 0.1em;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem; font-weight: 700;
+    letter-spacing: -0.02em; color: var(--ink);
+  }
+  .divider { flex: 1; height: 1px; background: var(--line); }
+
+  /* ── ABOUT ── */
+  #about { background: white; }
+  .about-grid { display: grid; grid-template-columns: 1fr 1.6fr; gap: 5rem; align-items: start; }
+  .about-left h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem; color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  .about-left p { font-size: 0.9rem; line-height: 1.8; color: var(--muted); margin-bottom: 1.5rem; }
+  .contact-list { list-style: none; }
+  .contact-list li {
+    font-size: 0.82rem; padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    display: flex; gap: 0.8rem;
+    color: var(--muted);
+  }
+  .contact-list li strong { color: var(--ink); min-width: 70px; font-weight: 500; }
+  .about-right p { font-size: 0.95rem; line-height: 1.9; color: var(--muted); margin-bottom: 1.2rem; }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; }
+  .skill-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; padding: 0.5rem 0.9rem;
+    background: var(--paper); color: var(--accent2);
+    border: 1px solid var(--line);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── RESEARCH ── */
+  #research { background: var(--paper); }
+  .research-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .research-card {
+    background: white;
+    padding: 2rem;
+    border: 1px solid var(--line);
+    transition: transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+  .research-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
+  .research-card.featured {
+    grid-column: 1 / -1;
+    display: grid; grid-template-columns: 1.5fr 1fr;
+    gap: 2.5rem;
+    background: var(--accent2); color: white;
+    border: none;
+  }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; letter-spacing: 0.15em;
+    text-transform: uppercase; color: var(--accent);
+    margin-bottom: 0.8rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .research-card.featured .card-tag { color: rgba(255,255,255,0.5); }
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+    margin-bottom: 0.8rem; line-height: 1.3;
+  }
+  .research-card.featured .card-title { color: white; font-size: 1.5rem; }
+  .card-desc { font-size: 0.85rem; line-height: 1.75; color: var(--muted); }
+  .research-card.featured .card-desc { color: rgba(255,255,255,0.65); }
+  .card-metrics {
+    display: flex; flex-direction: column; justify-content: center;
+    border-left: 1px solid rgba(255,255,255,0.15);
+    padding-left: 2.5rem;
+  }
+  .metric { margin-bottom: 1.5rem; }
+  .metric-val {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.4rem; font-weight: 700;
+    color: var(--accent); line-height: 1;
+  }
+  .metric-label { font-size: 0.72rem; color: rgba(255,255,255,0.5); letter-spacing: 0.08em; text-transform: uppercase; margin-top: 0.3rem; }
+  .card-status {
+    display: inline-block;
+    margin-top: 1.2rem;
+    font-size: 0.7rem; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 0.3rem 0.8rem;
+    background: rgba(201,74,42,0.15); color: var(--accent);
+    font-family: 'DM Mono', monospace;
+  }
+
+  /* ── PROJECTS ── */
+  #projects { background: white; }
+  .projects-list { display: flex; flex-direction: column; gap: 0; }
+  .project-item {
+    display: grid; grid-template-columns: 60px 1fr auto;
+    gap: 2rem; align-items: start;
+    padding: 2rem 0;
+    border-bottom: 1px solid var(--line);
+    transition: background 0.15s;
+  }
+  .project-item:last-child { border-bottom: none; }
+  .project-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem; color: var(--accent);
+    padding-top: 0.2rem;
+  }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem; font-weight: 700;
+    margin-bottom: 0.4rem; color: var(--ink);
+  }
+  .project-desc { font-size: 0.85rem; color: var(--muted); line-height: 1.7; }
+  .project-stack {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+    margin-top: 0.8rem;
+  }
+  .stack-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.65rem; padding: 0.25rem 0.6rem;
+    background: var(--paper); color: var(--accent2);
+    border: 1px solid var(--line);
+  }
+  .project-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.72rem; color: var(--muted);
+    white-space: nowrap; padding-top: 0.2rem;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--paper); }
+  .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .edu-card {
+    background: white; padding: 2.5rem; border: 1px solid var(--line);
+  }
+  .edu-degree {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem;
+  }
+  .edu-school { font-size: 0.85rem; color: var(--accent2); font-weight: 500; margin-bottom: 0.3rem; }
+  .edu-detail { font-size: 0.8rem; color: var(--muted); }
+  .edu-courses {
+    margin-top: 1.2rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+  .edu-courses p { font-size: 0.78rem; color: var(--muted); line-height: 1.8; }
+  .edu-courses strong { color: var(--ink); display: block; margin-bottom: 0.3rem; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: var(--accent2); color: white;
+    text-align: center; padding: 6rem 0;
+  }
+  #contact h2 { color: white; margin-bottom: 1rem; }
+  #contact p { color: rgba(255,255,255,0.6); max-width: 480px; margin: 0 auto 2.5rem; font-size: 0.95rem; line-height: 1.75; }
+  .contact-links { display: flex; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+  .contact-link {
+    padding: 0.75rem 1.8rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: white; text-decoration: none;
+    font-size: 0.82rem; letter-spacing: 0.08em;
+    font-weight: 500; text-transform: uppercase;
+    transition: all 0.2s;
+  }
+  .contact-link:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.5); }
+  .contact-link.primary { background: var(--accent); border-color: var(--accent); }
+  .contact-link.primary:hover { background: #a83a1e; border-color: #a83a1e; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink); color: rgba(255,255,255,0.3);
+    text-align: center; padding: 1.5rem;
+    font-size: 0.75rem; letter-spacing: 0.08em;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .hero-left .hero-tag { animation-delay: 0.1s; }
+  .hero-left h1 { animation-delay: 0.2s; }
+  .hero-left .hero-desc { animation-delay: 0.35s; }
+  .hero-left .hero-ctas { animation-delay: 0.5s; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.2rem; }
+    #hero { grid-template-columns: 1fr; }
+    .hero-left { padding: 5rem 2rem 3rem; border-right: none; border-bottom: 1px solid var(--line); }
+    .hero-right { padding: 3rem 2rem; }
+    .about-grid, .research-grid, .edu-grid { grid-template-columns: 1fr; }
+    .research-card.featured { grid-column: 1; grid-template-columns: 1fr; }
+    .card-metrics { border-left: none; border-top: 1px solid rgba(255,255,255,0.15); padding-left: 0; padding-top: 1.5rem; }
+    .project-item { grid-template-columns: 40px 1fr; }
+    .project-year { display: none; }
+    .container { padding: 0 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Richmond Azumah</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-tag">Ph.D. Researcher · ML &amp; Computational Health</div>
+    <h1>Richmond<br><span>Ewenam</span><br>Azumah</h1>
+    <p class="hero-desc">
+      M.S. Scientific Computing (completed) · Ph.D. Computer Science (in progress) @ Georgia State University. I build machine learning systems for genomic surveillance, epidemiological modeling, and health informatics — where data meets real-world impact.
+    </p>
+    <div class="hero-ctas">
+      <a href="#research" class="btn-primary">View Research</a>
+      <a href="mailto:azumahrichmond6@gmail.com" class="btn-outline">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="stat-grid">
+      <div class="stat-item">
+        <div class="stat-num">3.2<span>×</span></div>
+        <div class="stat-label">Cluster score improvement<br>over DNABERT-2</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3K<span>+</span></div>
+        <div class="stat-label">Excess syphilis cases<br>quantified post-COVID</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">1M</div>
+        <div class="stat-label">Genomic reads<br>processed (SARS-CoV-2)</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">3.61</div>
+        <div class="stat-label">Graduate GPA<br>Scientific Computing</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>About Me</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="about-grid">
+      <div class="about-left">
+        <h3>Richmond Azumah</h3>
+        <p>Graduate researcher and ML engineer passionate about building computational tools that improve human health outcomes.</p>
+        <ul class="contact-list">
+          <li><strong>Location</strong> Atlanta, GA</li>
+          <li><strong>Email</strong> azumahrichmond6@gmail.com</li>
+          <li><strong>Phone</strong> +1 (470) 929-0724</li>
+          <li><strong>Status</strong> Ph.D. Candidate, CS (GPA 3.67)</li>
+        </ul>
+      </div>
+      <div class="about-right">
+        <p>
+          I am a Ph.D. researcher in Computer Science at Georgia State University (GPA 3.67), working at the intersection of machine learning, bioinformatics, and public health. I hold an M.S. in Scientific Computing (GPA 3.61) and a B.S. in Statistics (First Class Honors, KNUST Ghana). My doctoral research focuses on unsupervised genomic representation learning, probabilistic community structure inference, and epidemiological excess burden modeling.
+        </p>
+        <p>
+          I hold a B.S. in Statistics (First Class Honors) from KNUST, Ghana, and bring a strong mathematical foundation to every project — from variational EM formulations for stochastic block models to masked reconstruction losses in VQ-VAEs trained across 4× GPU clusters.
+        </p>
+        <p>
+          Beyond research, I am passionate about broadening participation in computing, having taught and mentored students from middle school through university level across three countries.
+        </p>
+        <div class="skills-grid">
+          <div class="skill-tag">Python · PyTorch · MATLAB</div>
+          <div class="skill-tag">VQ-VAE · Transformers · GANs</div>
+          <div class="skill-tag">Kraken2 · Bracken · BioPython</div>
+          <div class="skill-tag">SBM · Louvain · Spectral-GMM</div>
+          <div class="skill-tag">Epidemiological Modeling</div>
+          <div class="skill-tag">OLS · AICc · Bootstrapping</div>
+          <div class="skill-tag">Scikit-Learn · R · SQL</div>
+          <div class="skill-tag">Distributed GPU Training</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Research</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="research-grid">
+
+      <!-- FEATURED -->
+      <div class="research-card featured">
+        <div>
+          <div class="card-tag">⬤ Submitted — ML for Healthcare 2026</div>
+          <div class="card-title">Reference-Free Variant Detection in Wastewater Genomic Surveillance via Masked VQ-VAEs</div>
+          <p class="card-desc">
+            Proposed MaskedVQ-Seq — a masked vector-quantized variational autoencoder that learns discrete codebook representations of genomic sequences fully unsupervised. Benchmarked against 7 methods including DNABERT-2 and Transformer VAEs on 1M SARS-CoV-2 wastewater reads.  Ablation studies across 35 configurations (codebook size, k-mer size, masking probability, entropy bonus) reveal key design principles for genomic discrete representation learning.
+          </p>
+          <span class="card-status">Under Peer Review</span>
+        </div>
+        <div class="card-metrics">
+          <div class="metric">
+            <div class="metric-val">0.391</div>
+            <div class="metric-label">Silhouette Score (best)</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">3.2×</div>
+            <div class="metric-label">Over next-best method</div>
+          </div>
+          <div class="metric">
+            <div class="metric-val">0.861</div>
+            <div class="metric-label">Retrieval Precision@1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="research-card">
+        <div class="card-tag">⬤ Bioinformatics — GSU 2026</div>
+        <div class="card-title">Probabilistic Reconstruction of Microbial/Viral Interaction Networks in Wastewater</div>
+        <p class="card-desc">Applied SBM and Spectral-GMM to NCBI wastewater metagenomic data. Built full pipeline: FASTA → Kraken2 → Bracken → CLR normalization → Spearman correlation graph → probabilistic community detection. Identified human gut, pathogen-enriched, and environmental taxa communities with biological validation.</p>
+      </div>
+
+      <div class="research-card">
+        <div class="card-tag">⬤ Epidemiology — GSU 2026</div>
+        <div class="card-title">Modeling Excess Congenital Syphilis Cases Post-COVID-19 Using n-Subepidemic Toolbox</div>
+        <p class="card-desc">Fitted 2-sub-epidemic logistic model to US congenital syphilis surveillance data (2010–2023, AICc = 138.50). Estimated 3,012 excess cases (~31% above pre-pandemic baseline) across 2020–2023. State-level OLS regression identified maternal syphilis rate as strongest predictor of excess burden (r = 0.425, p = 0.005).</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Projects</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="projects-list">
+
+      <div class="project-item">
+        <div class="project-num">P01</div>
+        <div>
+          <div class="project-title">Brain Network Community Detection</div>
+          <p class="project-desc">Applied Louvain method to functional brain connectivity data across temporal windows. Developed label standardization logic to consistently distinguish control-dominated vs. schizophrenia-dominated communities across varying numbers of detected communities.</p>
+          <div class="project-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">NetworkX</span>
+            <span class="stack-tag">Louvain</span>
+            <span class="stack-tag">Graph ML</span>
+          </div>
+        </div>
+        <div class="project-year">2023–24</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">P02</div>
+        <div>
+          <div class="project-title">Semi-Supervised Learning: MNIST &amp; Two-Moon Datasets</div>
+          <p class="project-desc">Implemented and compared Entropy Minimization, Pseudo-Labeling, and Virtual Adversarial Training on MNIST and the Two-Moon toy dataset. Proposed a novel noisy Pseudo-Label variant that improved classification on unlabeled data beyond baseline methods.</p>
+          <div class="project-stack">
+            <span class="stack-tag">PyTorch</span>
+            <span class="stack-tag">Semi-supervised</span>
+            <span class="stack-tag">VAT</span>
+            <span class="stack-tag">Pseudo-Labeling</span>
+          </div>
+        </div>
+        <div class="project-year">2023</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">P03</div>
+        <div>
+          <div class="project-title">GAN Survey: Theory, Variants &amp; Applications</div>
+          <p class="project-desc">Comprehensive review of 7 GAN variants (DCGAN, cGAN, WGAN, LSGAN, CycleGAN, CoGAN, InfoGAN) covering mathematical formulations, KL/JS divergence relationships, minimax optimization theory, and domain-specific applications including image synthesis, NLP, and 3D modeling.</p>
+          <div class="project-stack">
+            <span class="stack-tag">Deep Learning</span>
+            <span class="stack-tag">GANs</span>
+            <span class="stack-tag">Literature Review</span>
+          </div>
+        </div>
+        <div class="project-year">2023</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">P04</div>
+        <div>
+          <div class="project-title">Neural Network Fundamentals — From Scratch</div>
+          <p class="project-desc">Built dense layers, ReLU, and Softmax activations from scratch in NumPy. Explored forward pass mechanics, activation behavior, and multi-layer composition as mathematical foundations for deeper architecture study.</p>
+          <div class="project-stack">
+            <span class="stack-tag">Python</span>
+            <span class="stack-tag">NumPy</span>
+            <span class="stack-tag">Neural Networks</span>
+          </div>
+        </div>
+        <div class="project-year">2023</div>
+      </div>
+
+      <div class="project-item">
+        <div class="project-num">P05</div>
+        <div>
+          <div class="project-title">COVID-19 Tweet Sentiment &amp; Public Health Analysis</div>
+          <p class="project-desc">Large-scale dataset of COVID-19 related tweets spanning 2020–2023. Ongoing research into NLP-based public health surveillance — sentiment trends, misinformation spread patterns, and geographic health signal extraction from social media at scale.</p>
+          <div class="project-stack">
+            <span class="stack-tag">NLP</span>
+            <span class="stack-tag">Twitter API</span>
+            <span class="stack-tag">Public Health</span>
+            <span class="stack-tag">Pandas</span>
+          </div>
+        </div>
+        <div class="project-year">2023–26</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>Education</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <div class="edu-degree">Ph.D. Computer Science</div>
+        <div class="edu-school">Georgia State University — Atlanta, GA</div>
+        <div class="edu-detail">GPA: 3.67 · In Progress</div>
+        <div class="edu-courses">
+          <strong>Relevant Coursework</strong>
+          <p>Advanced Algorithms in Bioinformatics · Machine Learning · Applied Mathematics · Database Systems · Epidemiological Modeling</p>
+        </div>
+      </div>
+      <div class="edu-card">
+        <div class="edu-degree">M.S. Scientific Computing</div>
+        <div class="edu-school">Georgia State University — Atlanta, GA</div>
+        <div class="edu-detail">GPA: 3.61 · Completed</div>
+        <div class="edu-courses">
+          <strong>B.S. Statistics — First Class Honors</strong>
+          <p>Kwame Nkrumah University of Science &amp; Technology, Ghana · GPA: 3.32</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <h2>Let's Connect</h2>
+    <p>I'm actively seeking research collaborations, GRA positions, and opportunities in ML for health informatics and bioinformatics.</p>
+    <div class="contact-links">
+      <a href="mailto:azumahrichmond6@gmail.com" class="contact-link primary">Email Me</a>
+      <a href="https://linkedin.com/in/richmond-azumah" class="contact-link" target="_blank">LinkedIn</a>
+      <a href="tel:+14709290724" class="contact-link">+1 (470) 929-0724</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 Richmond Ewenam Kwesi Azumah · Atlanta, GA</p>
+</footer>
+
+</body>
+</html>
